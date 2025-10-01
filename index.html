@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Portal Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+      color: #333;
+    }
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    section {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    /* FAQ Styles */
+    .faq {
+      background: #f1f1f1;
+      border-radius: 8px;
+      margin: 8px 0;
+      padding: 12px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .faq.active {
+      background: #ddd;
+    }
+    .faq-content {
+      display: none;
+      padding: 10px;
+      margin-top: 5px;
+      background: #fff;
+      border-left: 3px solid #4CAF50;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      text-align: center;
+    }
+    .modal-content button {
+      margin-top: 10px;
+      padding: 8px 15px;
+      background: #4CAF50;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+
+    .slider {
+      max-width: 200px;
+      position: relative;
+      margin: 20px auto;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .slide {
+      display: none;
+    }
+    .slide img {
+      width: 100%;
+      display: block;
+    }
+
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      font-size: 18px;
+      padding: 8px;
+      cursor: pointer;
+      border-radius: 50%;
+      user-select: none;
+    }
+    .arrow.left {
+      left: 5px;
+    }
+    .arrow.right {
+      right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Dynamic Portal</h1>
+  </header>
+
+  <section>
+    <h2>FAQs</h2>
+    <div class="faq">What is this portal?</div>
+    <div class="faq-content">This portal demonstrates dynamic features like FAQs, popups, and sliders.</div>
+
+    <div class="faq">How do I use it?</div>
+    <div class="faq-content">Click on any FAQ to expand the answer.</div>
+
+    <div class="faq">Can I customize it?</div>
+    <div class="faq-content">Yes! You can change styles, colors, and content as needed.</div>
+  </section>
+
+  <section>
+    <h2>Image Slider</h2>
+    <div class="slider">
+      <div class="slide"><img src="html.png"></div>
+      <div class="slide"><img src="css.png"></div>
+      <div class="slide"><img src="js.png"></div>
+      <div class="slide"><img src="php.png"></div>
+      <span class="arrow left" onclick="prevSlide()">&#10094;</span>
+      <span class="arrow right" onclick="nextSlide()">&#10095;</span>
+    </div>
+  </section>
+
+  <section style="text-align:center;">
+    <h2>Popup Example</h2>
+    <button onclick="openModal()">Open Popup</button>
+  </section>
+
+
+  <div class="modal" id="popup">
+    <div class="modal-content">
+      <h3>Welcome!</h3>
+      <p>This is a dynamic popup modal example.</p>
+      <button onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll(".faq").forEach(item => {
+      item.addEventListener("click", () => {
+        item.classList.toggle("active");
+        let content = item.nextElementSibling;
+        content.style.display = content.style.display === "block" ? "none" : "block";
+      });
+    });
+
+    function openModal() {
+      document.getElementById("popup").style.display = "flex";
+    }
+    function closeModal() {
+      document.getElementById("popup").style.display = "none";
+    }
+
+    let index = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function showSlide(n) {
+      slides.forEach(slide => slide.style.display = "none");
+      slides[n].style.display = "block";
+    }
+
+    function nextSlide() {
+      index++;
+      if (index >= slides.length) index = 0;
+      showSlide(index);
+    }
+
+    function prevSlide() {
+      index--;
+      if (index < 0) index = slides.length - 1;
+      showSlide(index);
+    }
+
+    showSlide(index);
+  </script>
+</body>
+</html>
+
